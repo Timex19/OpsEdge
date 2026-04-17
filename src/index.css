@@ -1,0 +1,74 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+  .glass-nav {
+    @apply bg-navy-900/80 backdrop-blur-lg;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70;
+  }
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-cyan;
+  }
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6;
+  }
+  .noise-overlay {
+    /* subtle layered gradients replace heavy noise texture for a cleaner, modern look */
+    @apply absolute inset-0 pointer-events-none z-0 opacity-40;
+    background-image:
+      radial-gradient(800px 600px at 10% 10%, rgba(14,165,233,0.08), transparent 20%),
+      radial-gradient(600px 400px at 90% 80%, rgba(59,130,246,0.06), transparent 30%),
+      linear-gradient(180deg, rgba(2,6,23,0.18), rgba(7,12,26,0.12));
+    mix-blend-mode: normal;
+  }
+  .animated-border-wrapper {
+    @apply relative overflow-hidden;
+  }
+  .animated-border-wrapper::before {
+    content: '';
+    @apply absolute top-[-50%] left-[-50%] w-[200%] h-[200%] z-0 animate-spin-slow;
+    background: conic-gradient(from 0deg, transparent 0%, transparent 30%, rgba(6, 182, 212, 0.8) 40%, rgba(37, 99, 235, 0.8) 50%, transparent 60%, transparent 100%);
+  }
+  .animated-border-content {
+    @apply relative z-10 bg-navy-900 m-[1px] h-[calc(100%-2px)] w-[calc(100%-2px)] rounded-[inherit];
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden;
+}
+
+/* subtle parallax layers and depth utilities */
+.parallax-layer {
+  transform: translateZ(0);
+  will-change: transform;
+}
+.portrait-glow::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  filter: blur(18px);
+  background: linear-gradient(90deg, rgba(37,99,235,0.12), rgba(6,182,212,0.08));
+  z-index: -1;
+}
