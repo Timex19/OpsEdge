@@ -1,4 +1,5 @@
 import { Linkedin, Twitter, Mail, MapPin, Phone, ArrowUp } from "lucide-react";
+import opsLogo from '../assets/Logo.webp';
 export function Footer() {
   const scrollToTop = () => {
     window.scrollTo({
@@ -17,11 +18,7 @@ export function Footer() {
           <div>
             <a href="#" className="flex items-center gap-3 group">
               {/* logo image - replace src with actual provided PNG when available */}
-              <img
-                src="/src/assets/Logo.webp"
-                alt="OpsEdge logo"
-                className="w-20 h-auto block"
-              />
+              <img src={opsLogo} alt="OpsEdge logo" className="w-20 h-auto block" />
             </a>
             <p className="text-slate-400 mb-6 leading-relaxed">
               Independent supply chain consulting firm dedicated to maximizing
